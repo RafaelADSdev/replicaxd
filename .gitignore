@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Build & coverage
+dist/
+dist-ssr/
+build/
+coverage/
+
+# Deployment & local tool state
+.vercel/
+.netlify/
+.cursor/
+.impeccable/critique/
+.impeccable/live/
+agent-transcripts/
+
+# Logs & caches
+*.log
+tsconfig.tsbuildinfo
+
+# Env & local overrides
+.env
+.env.*
+*.local
+.project/ACESSOS.md
+
+# Debug scripts
+scripts/debug/
+
+# Large PDF books (mirrored locally via npm run books:download; hosted externally on Supabase Storage in prod)
+books/**/*.pdf
+
+# Next.js generated types
+next-env.d.ts
