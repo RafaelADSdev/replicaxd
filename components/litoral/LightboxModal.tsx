@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { CloseIcon } from '@/components/litoral/BrandIcons';
 import type { LightboxPayload } from '@/components/litoral/ProductMediaSections';
 
 interface LightboxModalProps {
@@ -59,7 +60,7 @@ export function LightboxModal({ payload, onClose, onStep }: LightboxModalProps) 
   }, [open, onClose, onStep]);
 
   if (!open || !payload) {
-    return <div className="modal lb" id="lb" />;
+    return null;
   }
 
   const total = payload.images.length;
@@ -68,8 +69,7 @@ export function LightboxModal({ payload, onClose, onStep }: LightboxModalProps) 
 
   return (
     <div
-      ref={modalRef}
-      className="modal lb on"
+      className="lightbox-backdrop"
       id="lb"
       role="dialog"
       aria-modal="true"
@@ -78,42 +78,44 @@ export function LightboxModal({ payload, onClose, onStep }: LightboxModalProps) 
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <button
-        ref={closeBtnRef}
-        type="button"
-        className="cl"
-        aria-label="Fechar"
-        onClick={onClose}
-      >
-        ×
-      </button>
-      {total > 1 ? (
-        <>
-          <button
-            type="button"
-            className="nv p"
-            aria-label="Anterior"
-            onClick={() => onStep(-1)}
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            className="nv n"
-            aria-label="Próxima"
-            onClick={() => onStep(1)}
-          >
-            ›
-          </button>
-        </>
-      ) : null}
-      <figure>
-        <img
-          src={currentImg}
-          alt={`${payload.alt}${caption ? ` — ${caption}` : ''} (${payload.index + 1} de ${total})`}
-        />
-        {caption ? <figcaption>{caption}</figcaption> : null}
-      </figure>
+      <div ref={modalRef} className="lightbox">
+        <button
+          ref={closeBtnRef}
+          type="button"
+          className="icon-btn lightbox-close"
+          aria-label="Fechar visualização"
+          onClick={onClose}
+        >
+          <CloseIcon width={18} height={18} />
+        </button>
+
+        <figure>
+          <img
+            src={currentImg}
+            alt={`${payload.alt}${caption ? ` — ${caption}` : ''} (${payload.index + 1} de ${total})`}
+          />
+          <div className="gallery-controls">
+            {total > 1 ? (
+              <button type="button" onClick={() => onStep(-1)}>
+                Anterior
+              </button>
+            ) : (
+              <span />
+            )}
+            <span className="lightbox-meta">
+              {caption ? `${caption} · ` : ''}
+              {payload.index + 1} / {total}
+            </span>
+            {total > 1 ? (
+              <button type="button" onClick={() => onStep(1)}>
+                Seguinte
+              </button>
+            ) : (
+              <span />
+            )}
+          </div>
+        </figure>
+      </div>
     </div>
   );
 }

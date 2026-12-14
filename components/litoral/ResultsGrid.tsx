@@ -23,14 +23,23 @@ export function ResultsGrid({
   onLoadMore,
 }: ResultsGridProps) {
   const displayedTotal = filteredList.length + (hasFilter ? 0 : destaqueCount);
-  const label = filteredList.length === 1 ? 'empreendimento' : 'empreendimentos';
+  const label = displayedTotal === 1 ? 'empreendimento' : 'empreendimentos';
   const remaining = filteredList.length - visibleList.length;
 
   return (
-    <section className="res" id="busca">
-      <div className="wrap">
-        <div className="rh">
-          <div className="n" id="cnt" aria-live="polite">
+    <section className="catalog-section" id="busca">
+      <div className="container">
+        <div className="section-heading">
+          <div>
+            <h2>Empreendimentos no litoral</h2>
+            <p>
+              Seleção completa em Tamandaré, Carneiros, Muro Alto, Porto de Galinhas, Cupe e Alagoas.
+            </p>
+          </div>
+        </div>
+
+        <div className="catalog-meta">
+          <div id="cnt" aria-live="polite">
             <b>{displayedTotal}</b> {label}
             {valueFilter !== 'ALL'
               ? ` · só ${withPricesCount} têm valor cadastrado; os demais não aparecem neste filtro`
@@ -38,7 +47,7 @@ export function ResultsGrid({
           </div>
           <button
             type="button"
-            className="clr"
+            className="text-link"
             id="clr"
             hidden={!hasFilter}
             onClick={onClearFilters}
@@ -46,18 +55,18 @@ export function ResultsGrid({
             Limpar filtros
           </button>
         </div>
-        <div className="grid" id="grid">
+
+        <div className="property-grid" id="grid">
           {visibleList.length > 0 ? (
             visibleList.map((item) => <ProductCard key={item.slug} item={item} />)
           ) : (
-            <div className="empty">
-              Nenhum empreendimento com esses filtros.
-              <br />
+            <div className="empty-state">
+              <h3>Nenhum empreendimento encontrado</h3>
+              <p>Nenhum imóvel corresponde à combinação atual de filtros.</p>
               <button
                 type="button"
-                className="clr"
+                className="btn"
                 id="clr2"
-                style={{ marginTop: 20 }}
                 onClick={onClearFilters}
               >
                 Limpar filtros
@@ -65,15 +74,19 @@ export function ResultsGrid({
             </div>
           )}
         </div>
-        <button
-          type="button"
-          className="more-btn"
-          id="more"
-          hidden={visibleList.length >= filteredList.length}
-          onClick={onLoadMore}
-        >
-          Ver mais ({remaining})
-        </button>
+
+        {remaining > 0 ? (
+          <div className="load-more-wrap">
+            <button
+              type="button"
+              className="btn-outline"
+              id="more"
+              onClick={onLoadMore}
+            >
+              Ver mais ({remaining})
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );

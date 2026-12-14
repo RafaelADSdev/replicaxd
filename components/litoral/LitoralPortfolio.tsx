@@ -9,6 +9,7 @@ import { ProductDetail } from '@/components/litoral/ProductDetail';
 import type { LightboxPayload } from '@/components/litoral/ProductMediaSections';
 import { ResultsGrid } from '@/components/litoral/ResultsGrid';
 import { SiteNav } from '@/components/litoral/SiteNav';
+import { BRAND_NAME } from '@/lib/litoral/catalog';
 import {
   DEFAULT_FILTERS,
   PER_PAGE,
@@ -36,7 +37,9 @@ export function LitoralPortfolio({ imoveis }: LitoralPortfolioProps) {
   const bedroomOptions = useMemo(() => getBedroomOptions(imoveis), [imoveis]);
   const destaqueItem = useMemo(() => imoveis.find((i) => i.destaque), [imoveis]);
   const heroPhoto = useMemo(
-    () => (imoveis.find((i) => i.destaque && i.photos[0]) || imoveis.find((i) => i.photos[0]))?.photos[0] || null,
+    () =>
+      (imoveis.find((i) => i.destaque && i.photos[0]) || imoveis.find((i) => i.photos[0]))
+        ?.photos[0] || null,
     [imoveis],
   );
   const withPricesCount = useMemo(
@@ -68,7 +71,7 @@ export function LitoralPortfolio({ imoveis }: LitoralPortfolioProps) {
           }
           activeSlugRef.current = found.slug;
           setActiveSlug(found.slug);
-          document.title = `${found.n} — Stüpp por Nogueira`;
+          document.title = `${found.n} | ${BRAND_NAME}`;
           window.scrollTo(0, 0);
           return;
         }
@@ -78,11 +81,11 @@ export function LitoralPortfolio({ imoveis }: LitoralPortfolioProps) {
       const wasProd = activeSlugRef.current !== null;
       activeSlugRef.current = null;
       setActiveSlug(null);
-      document.title = 'Stüpp por Nogueira — Litoral';
+      document.title = `Portfólio Litoral | ${BRAND_NAME}`;
 
-      if (hash === 'busca') {
+      if (hash === 'busca' || hash === 'destaque' || hash === 'contato') {
         requestAnimationFrame(() => {
-          document.getElementById('busca')?.scrollIntoView();
+          document.getElementById(hash)?.scrollIntoView();
         });
       } else if (wasProd) {
         requestAnimationFrame(() => {
@@ -109,8 +112,37 @@ export function LitoralPortfolio({ imoveis }: LitoralPortfolioProps) {
   }, []);
 
   const handleSearchSubmit = useCallback(() => {
-    document.getElementById('busca')?.scrollIntoView();
+    document.getElementById('busca')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
+
+  const handleQuickNavigate = useCallback(
+    (patch?: Partial<FilterState>, targetId: 'busca' | 'destaque' | 'contato' | 'top' = 'busca') => {
+      if (patch) {
+        setFilters({ ...DEFAULT_FILTERS, ...patch });
+        setPage(1);
+      }
+      setLightbox(null);
+
+      const baseUrl = window.location.pathname + window.location.search;
+      if (targetId === 'top') {
+        window.history.pushState(null, '', baseUrl);
+        activeSlugRef.current = null;
+        setActiveSlug(null);
+        document.title = `Portfólio Litoral | ${BRAND_NAME}`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      window.history.pushState(null, '', `${baseUrl}#${targetId}`);
+      activeSlugRef.current = null;
+      setActiveSlug(null);
+      document.title = `Portfólio Litoral | ${BRAND_NAME}`;
+      requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    },
+    [],
+  );
 
   const handleCloseLightbox = useCallback(() => setLightbox(null), []);
   const handleStepLightbox = useCallback((delta: number) => {
@@ -125,38 +157,43 @@ export function LitoralPortfolio({ imoveis }: LitoralPortfolioProps) {
 
   return (
     <>
-      <SiteNav />
-      {activeProduct ? (
-        <ProductDetail
-          key={activeProduct.slug}
-          item={activeProduct}
-          allProdutos={imoveis}
-          onOpenLightbox={setLightbox}
-        />
-      ) : (
-        <div id="home">
-          <HeroSearch
-            heroPhoto={heroPhoto}
-            filters={filters}
-            regionOptions={regionOptions}
-            bedroomOptions={bedroomOptions}
-            onFilterChange={handleFilterChange}
-            onSearchSubmit={handleSearchSubmit}
+      <a className="skip" href="#conteudo-principal">
+        Ir para o conteúdo principal
+      </a>
+      <SiteNav onQuickNavigate={handleQuickNavigate} />
+      <main id="conteudo-principal">
+        {activeProduct ? (
+          <ProductDetail
+            key={activeProduct.slug}
+            item={activeProduct}
+            allProdutos={imoveis}
+            onOpenLightbox={setLightbox}
           />
-          <FeaturedBanner item={destaqueItem} />
-          <ResultsGrid
-            filteredList={filteredList}
-            visibleList={visibleList}
-            destaqueCount={destaqueCount}
-            withPricesCount={withPricesCount}
-            hasFilter={hasFilter}
-            valueFilter={filters.val}
-            onClearFilters={handleClearFilters}
-            onLoadMore={() => setPage((p) => p + 1)}
-          />
-        </div>
-      )}
-      <ContactFooter />
+        ) : (
+          <div id="home">
+            <HeroSearch
+              heroPhoto={heroPhoto}
+              filters={filters}
+              regionOptions={regionOptions}
+              bedroomOptions={bedroomOptions}
+              onFilterChange={handleFilterChange}
+              onSearchSubmit={handleSearchSubmit}
+            />
+            <FeaturedBanner item={destaqueItem} />
+            <ResultsGrid
+              filteredList={filteredList}
+              visibleList={visibleList}
+              destaqueCount={destaqueCount}
+              withPricesCount={withPricesCount}
+              hasFilter={hasFilter}
+              valueFilter={filters.val}
+              onClearFilters={handleClearFilters}
+              onLoadMore={() => setPage((p) => p + 1)}
+            />
+          </div>
+        )}
+      </main>
+      <ContactFooter onQuickNavigate={handleQuickNavigate} />
       <LightboxModal
         payload={lightbox}
         onClose={handleCloseLightbox}

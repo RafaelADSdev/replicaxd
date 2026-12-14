@@ -33,11 +33,9 @@ function main() {
     checkFile(webPath, missing);
   };
 
-  verifyOnce('/favicon.png');
+  verifyOnce('/favicon.svg');
   for (const brandFile of [
-    '/brand/logo-light.png',
-    '/brand/logo-dark.png',
-    '/brand/nogueira-light.png',
+    '/brand/jairo-rocha-logo.webp',
     '/brand/axis-logo-branca.svg',
     '/brand/axis-mark.png',
   ]) {

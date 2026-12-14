@@ -4,8 +4,21 @@ import type { FaseCategory, PoloCode, Produto, RawProduto } from '@/lib/litoral/
 
 const WA = '5581995285249';
 const WA_DEFAULT_MSG =
-  'Olá! Sou corretor(a) da operação e preciso de uma informação do portfólio do litoral.';
+  'Olá! Vim pelo Portfólio Litoral da Jairo Rocha Imóveis e preciso de informações sobre um empreendimento.';
 export const BRAND_DIR = '/brand/';
+export const BRAND_NAME = 'Jairo Rocha Imóveis';
+export const BRAND_CRECI = 'CRECI 7883-J';
+export const BRAND_LOGO = '/brand/jairo-rocha-logo.webp';
+export const BRAND_TAGLINE = 'Há 40 anos, conectando pessoas a novos começos.';
+export const BRAND_ADDRESS = 'Rua Gen. Édson Amâncio Ramalho, 49 · Boa Viagem, Recife - PE';
+export const BRAND_PHONE_DISPLAY = '(81) 99528-5249';
+export const BRAND_PHONE_FIXED = '(81) 2122-9393';
+export const BRAND_SOCIAL = {
+  instagram: 'https://www.instagram.com/jairorochaimoveis',
+  youtube: 'https://www.youtube.com/@jairorochaimoveis.',
+  facebook: 'https://www.facebook.com/jairorochaimoveis',
+  maps: 'https://maps.app.goo.gl/3N1ASg6tJT7F1Wnd8',
+};
 const VIDEO_DIR = '/litoral/videos/';
 
 export const POLOS: Record<PoloCode, string> = {

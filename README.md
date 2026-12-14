@@ -1,6 +1,6 @@
-# Portfólio Litoral — Stüpp por Nogueira (Réplica 1:1)
+# Portfólio Litoral — Jairo Rocha Imóveis
 
-Réplica local 1:1 do portfólio `https://diy.hubon.tech/litoral#busca` em Next.js App Router, TypeScript e CSS puro, com todos os 57 empreendimentos visíveis, fotos, plantas, mapas, vídeos e links para books espelhados localmente.
+Aplicação web do **Portfólio Litoral** em Next.js App Router, TypeScript e CSS puro com a identidade visual oficial da **Jairo Rocha Imóveis** (`CRECI 7883-J`), preservando todos os 57 empreendimentos visíveis, fotos, plantas, mapas, vídeos e books digitais.
 
 ## Comandos
 
@@ -14,9 +14,9 @@ npm run dev              # servidor de desenvolvimento em http://localhost:3000/
 
 ## Arquitetura em Camadas
 
-- `app/`: rotas Next.js (`/` e `/litoral`), layout com `next/font/google` (`Montserrat` + `Poppins`) e `globals.css`.
-- `components/litoral/`: componentes de interface (`SiteNav`, `HeroSearch`, `FeaturedBanner`, `ProductCard`, `ResultsGrid`, `ProductDetail`, `ProductMediaSections`, `LightboxModal`, `ContactFooter`, `LitoralPortfolio`).
+- `app/`: rotas Next.js (`/` e `/litoral`), API de books (`/api/books/[slug]/[file]`), layout com `next/font/google` (`Manrope`) e design system em `globals.css`.
+- `components/litoral/`: componentes de interface (`BrandIcons`, `SiteNav`, `HeroSearch`, `FeaturedBanner`, `ProductCard`, `ResultsGrid`, `ProductDetail`, `ProductMediaSections`, `LightboxModal`, `ContactFooter`, `LitoralPortfolio`).
 - `lib/litoral/`: camada de domínio pura (`types.ts`, `catalog.ts`, `filters.ts`, `produtos.json`).
-- `public/`: favicon, logos em `public/brand/`, fotos/plantas/mapas em `public/litoral/assets/` e vídeos em `public/litoral/videos/`.
-- `scripts/`: scripts auxiliares de ingestão e verificação do catálogo.
+- `public/`: `favicon.svg`, identidade em `public/brand/` (`jairo-rocha-logo.webp`, `axis-mark.png`, `axis-logo-branca.svg`), fotos/plantas/mapas em `public/litoral/assets/` e vídeos em `public/litoral/videos/`.
+- `scripts/`: scripts auxiliares de ingestão, download/upload de books e verificação do catálogo.
 - `docs/`: documentação de produto e sistema visual ([product.md](docs/product.md), [design.md](docs/design.md)).
