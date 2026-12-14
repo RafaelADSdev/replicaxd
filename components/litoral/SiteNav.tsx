@@ -8,7 +8,7 @@ import {
   JairoRochaMark,
   MenuIcon,
 } from '@/components/litoral/BrandIcons';
-import { BRAND_LOGO, BRAND_NAME, buildWhatsAppUrl } from '@/lib/litoral/catalog';
+import { BRAND_LOGO, BRAND_NAME } from '@/lib/litoral/catalog';
 import type { FilterState } from '@/lib/litoral/types';
 
 interface SiteNavProps {
@@ -115,9 +115,11 @@ export function SiteNav({ onQuickNavigate }: SiteNavProps) {
 
         <a
           className="header-contact btn"
-          href={buildWhatsAppUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
+          href="#contato"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate(undefined, 'contato');
+          }}
         >
           Atendimento <ChatBubbleIcon width={16} height={16} />
         </a>

@@ -2,16 +2,12 @@ import booksManifest from '@/books/manifest.json';
 import rawProdutos from '@/lib/litoral/produtos.json';
 import type { FaseCategory, PoloCode, Produto, RawProduto } from '@/lib/litoral/types';
 
-const WA = '5581995285249';
-const WA_DEFAULT_MSG =
-  'Olá! Vim pelo Portfólio Litoral da Jairo Rocha Imóveis e preciso de informações sobre um empreendimento.';
 export const BRAND_DIR = '/brand/';
 export const BRAND_NAME = 'Jairo Rocha Imóveis';
 export const BRAND_CRECI = 'CRECI 7883-J';
 export const BRAND_LOGO = '/brand/jairo-rocha-logo.webp';
 export const BRAND_TAGLINE = 'Há 40 anos, conectando pessoas a novos começos.';
 export const BRAND_ADDRESS = 'Rua Gen. Édson Amâncio Ramalho, 49 · Boa Viagem, Recife - PE';
-export const BRAND_PHONE_DISPLAY = '(81) 99528-5249';
 export const BRAND_PHONE_FIXED = '(81) 2122-9393';
 export const BRAND_SOCIAL = {
   instagram: 'https://www.instagram.com/jairorochaimoveis',
@@ -91,10 +87,6 @@ export function refTxt(i: Produto): string {
 function resolveAssetPath(slug: string, fileRef: string, baseDir?: string): string {
   if (fileRef.startsWith('/')) return fileRef;
   return `${baseDir ?? `/litoral/assets/${slug}/`}${fileRef}`;
-}
-
-export function buildWhatsAppUrl(message: string = WA_DEFAULT_MSG): string {
-  return `https://wa.me/${WA}?text=${encodeURIComponent(message)}`;
 }
 
 function prepareCatalog(raw: RawProduto[]): Produto[] {

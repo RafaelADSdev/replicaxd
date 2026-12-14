@@ -1,16 +1,14 @@
 'use client';
 
-import { ArrowUpRightIcon, ChatBubbleIcon } from '@/components/litoral/BrandIcons';
+import { ArrowUpRightIcon } from '@/components/litoral/BrandIcons';
 import {
   BRAND_ADDRESS,
   BRAND_CRECI,
   BRAND_LOGO,
   BRAND_NAME,
-  BRAND_PHONE_DISPLAY,
   BRAND_PHONE_FIXED,
   BRAND_SOCIAL,
   BRAND_TAGLINE,
-  buildWhatsAppUrl,
 } from '@/lib/litoral/catalog';
 import type { FilterState } from '@/lib/litoral/types';
 
@@ -22,11 +20,8 @@ interface ContactFooterProps {
 }
 
 export function ContactFooter({ onQuickNavigate }: ContactFooterProps) {
-  const waUrl = buildWhatsAppUrl();
-
   return (
-    <>
-      <footer className="site-footer" id="contato">
+    <footer className="site-footer" id="contato">
         <div className="container footer-top">
           <div className="footer-col">
             <a
@@ -84,9 +79,6 @@ export function ContactFooter({ onQuickNavigate }: ContactFooterProps) {
 
           <div className="footer-col">
             <strong>Atendimento Jairo Rocha</strong>
-            <a href={waUrl} target="_blank" rel="noopener noreferrer">
-              WhatsApp {BRAND_PHONE_DISPLAY} <ArrowUpRightIcon width={13} height={13} />
-            </a>
             <a href="tel:+558121229393">Central {BRAND_PHONE_FIXED}</a>
             <a href={BRAND_SOCIAL.maps} target="_blank" rel="noopener noreferrer">
               Ver sede no mapa <ArrowUpRightIcon width={13} height={13} />
@@ -149,18 +141,5 @@ export function ContactFooter({ onQuickNavigate }: ContactFooterProps) {
           <span>Valores, metragens e imagens de referência das construtoras · Sujeitos a confirmação</span>
         </div>
       </footer>
-
-      <a
-        className="chat-fab"
-        href={waUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Falar com ${BRAND_NAME} no WhatsApp ${BRAND_PHONE_DISPLAY}`}
-      >
-        <ChatBubbleIcon width={19} height={19} />
-        <span>Falar com a Jairo Rocha</span>
-        <span className="online-dot" aria-hidden="true" />
-      </a>
-    </>
   );
 }

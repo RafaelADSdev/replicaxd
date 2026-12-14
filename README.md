@@ -65,7 +65,7 @@ Em telas compactas, o menu colapsa em navegação acessível por `Escape`, os fi
 | **Destaque editorial** | Faixa escura exclusiva (`#161616`) com métricas tabulares para o empreendimento em destaque (**Antunes**, na Praia de Antunes). |
 | **Mídia e Lightbox** | Galeria com troca de foto ativa, ampliação em Lightbox com teclado (`Escape`, `←`, `→` e foco preso), vídeos MP4 com pausa automática entre players, mapas e plantas baixas. |
 | **Books digitais** | Acesso em 1 clique aos materiais das construtoras: servidos via streaming local de PDF em desenvolvimento e via bucket público no **Supabase Storage** na Vercel. |
-| **Atendimento direto** | Botões contextuais por empreendimento e botão flutuante conectados ao WhatsApp comercial da Jairo Rocha. |
+| **Atendimento direto** | Card lateral sticky com acesso rápido ao book/cadastro e rodapé institucional com central telefônica e endereço da Jairo Rocha. |
 
 ### Regiões e cobertura
 

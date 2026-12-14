@@ -1739,53 +1739,6 @@ select {
   color: #ffffff;
 }
 
-/* Botão flutuante WhatsApp Jairo Rocha */
-.chat-fab {
-  position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 25;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 20px;
-  border-radius: 40px;
-  background: var(--red-ink);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-  box-shadow: 0 8px 24px rgba(201, 16, 21, 0.28);
-  transition: background 0.2s, transform 0.2s var(--ease-out);
-}
-
-.chat-fab:hover {
-  background: var(--red-dark);
-  transform: translateY(-2px);
-}
-
-.online-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--gold-soft);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .online-dot {
-    animation: pulse-dot 2.4s ease-in-out infinite;
-  }
-}
-
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-
 /* Lightbox modal */
 .lightbox-backdrop {
   position: fixed;
@@ -2051,16 +2004,6 @@ select {
     flex-direction: column;
     align-items: flex-start;
     padding: 24px;
-  }
-
-  .chat-fab span:not(.online-dot) {
-    display: none;
-  }
-
-  .chat-fab {
-    padding: 14px;
-    right: 16px;
-    bottom: 16px;
   }
 }
 

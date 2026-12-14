@@ -3,7 +3,6 @@
 import { useRef, useState } from 'react';
 import {
   ArrowLeftIcon,
-  ArrowUpRightIcon,
   BookOpenIcon,
   ChatBubbleIcon,
   ExpandIcon,
@@ -18,7 +17,6 @@ import {
   BRAND_DIR,
   BRAND_NAME,
   POLOS,
-  buildWhatsAppUrl,
 } from '@/lib/litoral/catalog';
 import type { Produto } from '@/lib/litoral/types';
 
@@ -39,11 +37,6 @@ export function ProductDetail({ item, allProdutos, onOpenLightbox }: ProductDeta
   const hasPhotos = item.photos.length > 0;
   const mainPhoto = hasPhotos ? item.photos[heroIdx] || item.photos[0] : '';
   const sidePhoto = item.photos.length > 1 ? item.photos[(heroIdx + 1) % item.photos.length] : '';
-
-  const waMessage = cad
-    ? `Olá! Vim pelo Portfólio Litoral da ${BRAND_NAME} e quero cadastrar um interessado no ${item.n}.`
-    : `Olá! Vim pelo Portfólio Litoral da ${BRAND_NAME} e preciso da tabela e das condições do ${item.n}.`;
-  const waUrl = buildWhatsAppUrl(waMessage);
 
   const factItems: Array<[string, string]> = [
     ['Construtora', item.c],
@@ -315,20 +308,15 @@ export function ProductDetail({ item, allProdutos, onOpenLightbox }: ProductDeta
             </p>
 
             <div className="contact-card-actions">
-              <a className="btn" href={waUrl} target="_blank" rel="noopener noreferrer">
-                {cad ? 'Cadastrar interesse' : 'Pedir tabela e condições'}
-                <ArrowUpRightIcon width={16} height={16} />
-              </a>
-
               {cad ? (
-                <button type="button" className="btn-outline" onClick={scrollToCadastro}>
+                <button type="button" className="btn" onClick={scrollToCadastro}>
                   Como cadastrar
                 </button>
               ) : item.urls.length > 0 ? (
                 item.urls.map((url, idx) => (
                   <a
                     key={url}
-                    className="btn-outline"
+                    className={idx === 0 ? 'btn' : 'btn-outline'}
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
